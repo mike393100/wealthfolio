@@ -183,7 +183,8 @@ for (const r of altRows) {
   if (!h) continue; // dry run, not created yet
 
   const notes = noteFor(r);
-  if (h.notes !== notes) {
+  // Later importers (import-subaru-taurus-loan.mjs) append below this note.
+  if (h.notes !== notes && !h.notes?.startsWith(`${notes}\n\n`)) {
     await change(`set notes on "${r.name}"`, () =>
       api("PUT", `/alternative-assets/${encodeURIComponent(h.id)}/metadata`, {
         metadata: {},

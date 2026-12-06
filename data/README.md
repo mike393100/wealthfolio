@@ -270,3 +270,64 @@ a note and leaves it (a later valuation entered in the app wins). Only notes
 and liability links are brought back in line. A second run changes nothing.
 To load a new snapshot, record new valuations/balances in the app (Update
 value / Confirm balance) rather than re-running with a new CSV.
+
+---
+
+# Subaru Liberty and its Taurus Motor Finance loan
+
+`subaru-taurus-loan.csv` holds the figures found in Mike's yalemm90 Gmail for
+the 2016 Subaru Liberty 3.6R MY16 (VIN JF1BNFKC2GG011641) and the Taurus Motor
+Finance loan 10550126 secured on it. Columns:
+`kind,name,type,as_of,amount,source,comment`. Amounts are copied unchanged; each
+row's `source` names the email (message id) and attachment.
+
+| Row                                 | Amount (A$) | As of      | Source                                                      | In Wealthfolio                                                      |
+| ----------------------------------- | ----------- | ---------- | ----------------------------------------------------------- | ------------------------------------------------------------------- |
+| Taurus loan 10550126 — payout quote | 9,110.95    | 2022-11-14 | Taurus payout letter emailed 2022-11-07                     | Liability (Auto loan, manual), first value                          |
+| Taurus loan 10550126 — payout quote | 2,138.09    | 2025-01-16 | Taurus payout letter dated 9 Jan 2025                       | Recorded balance (Confirm balance)                                  |
+| Taurus loan 10550126 — paid in full | 0.00        | 2025-08-14 | Taurus "Acknowledgement of Final Payment" dated 18 Aug 2025 | Close loan (confirmed zero)                                         |
+| Subaru Liberty — asset note         | —           | 2020-09-11 | NRMA comprehensive insurance documents dated 2020-09-11     | Notes and **inferred** purchase date on "Subaru Liberty 3.6R QMY90" |
+
+## Read before relying on the numbers
+
+- **A$9,110.95 is the earliest known balance, not the original loan amount.**
+  The loan is a manual liability with no original amount, start date, interest
+  rate or schedule, because none of them is known. The loan page's "Paid down
+  A$9,110.95 (100%)" counts from that first known balance only.
+- The 2022 and 2025 figures are **payout quotes**, not statement balances.
+- **Payoff:** the loan is closed with a confirmed zero on 2025-08-14. A manual
+  loan has no payoff-date field, so the date is also stated in the notes.
+- **History:** each balance is a dated value, so point-in-time net worth
+  (`/net-worth?date=…`) includes the loan from 2022-11-14 to 2025-08-13 and
+  shows A$0 from 2025-08-14. The **net-worth history chart starts at the first
+  account valuation (31 Oct 2026)**, so the loan's 2022–2025 balances do not
+  appear on that chart; the loan's own page charts them. Before 2026-02-16 the
+  Subaru itself has no value in the app (its only value is Mike's Feb 2026
+  estimate of A$20,000), so earlier point-in-time net worth shows the debt
+  without the car.
+- **Subaru:** the existing vehicle keeps its name and its A$20,000 value
+  (2026-02-16). It is not renamed because `import-net-worth-plan.mjs` matches it
+  by name. Its notes add the VIN, model year and registration history. Purchase
+  date **2020-09-11 is inferred** from the first insurance policy and has no
+  price, so it adds no value to history. **No purchase price is entered.** The
+  loan is linked to the car.
+- **Missing:** the loan contract, original amount, start date, interest rate,
+  term and repayments; the car's purchase price and actual purchase date. Where
+  to look: the Taurus self-service portal
+  (https://self-service.taurusmotor.com.au), the m.yale@live.com mailbox, and
+  bank statements around September 2020.
+
+## Re-import via script
+
+With the web server running on 127.0.0.1:8088, and after
+`import-net-worth-plan.mjs` (it creates the Subaru):
+
+```sh
+node scripts/import-subaru-taurus-loan.mjs --dry-run   # show what would change, write nothing
+node scripts/import-subaru-taurus-loan.mjs             # create what is missing
+```
+
+The liability is matched by name and created only if missing; each balance is
+matched by date, and one that differs in the app is reported, not overwritten.
+The Subaru's notes are appended below the money-plan note (that importer keeps
+the appended text). A second run changes nothing.
