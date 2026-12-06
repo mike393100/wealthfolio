@@ -1,0 +1,7 @@
+date,type,symbol,instrumentType,quantity,unit_price,currency,fee,amount,comment,fxRate,subtype
+2026-10-31,DEPOSIT,,,,,AUD,0,36250.50,"Balancing deposit so cash matches IG balance of A$27.07 on 2026-12-06 — not a real deposit record",,
+2026-11-01,BUY,SPCX,,100,139.8069,USD,0,,"SpaceX (Nasdaq). Buy date is a placeholder (unknown); fees unknown, recorded as 0. fxRate 1.5098572315 AUD/USD is ASSUMED (copied from the 2026-11-27 NVDA trade); actual IG conversion rate unknown",1.5098572315,
+2026-11-01,BUY,TSLA,,13,379.69,USD,0,,"Tesla (Nasdaq). Buy date is a placeholder (unknown); fees unknown, recorded as 0. fxRate 1.5098572315 AUD/USD is ASSUMED (copied from the 2026-11-27 NVDA trade); actual IG conversion rate unknown",1.5098572315,
+2026-11-27,BUY,NVDA,,21,152.728095,USD,0,,"NVIDIA (Nasdaq). Real trade 2026-11-27: total cost A$4842.55, no dealing charges. fxRate implied = 4842.55 / 3207.29 USD",1.5098572315,
+2026-12-03,BUY,ETPMAG.AX,,43,63.44,AUD,0,,"Global X Physical Silver (ASX). Buy date approx. 2026-12-03 — exact date unconfirmed; fees unknown, recorded as 0",,
+2026-11-01,BUY,NXT.AX,,15,6.10,AUD,0,,"NEXTDC (ASX). Buy date is a placeholder (unknown); fees unknown, recorded as 0",,
