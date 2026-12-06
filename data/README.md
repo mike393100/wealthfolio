@@ -192,3 +192,81 @@ already imported, category assignments and budget targets are only written
 when they differ. A second run changes nothing. To load a new snapshot, delete
 the account's activities first (amounts/dates differ, so they would be added
 alongside the old ones) and point `--csv` at the new file.
+
+---
+
+# Net worth — money plan balance sheet (snapshot 2026-11-11)
+
+`net-worth-plan-2026-11-11.csv` is the balance-sheet section of Mike's money
+plan (Page "Mike's money plan", canvas 13ae465b, snapshot 11 Nov 2026). Columns:
+`kind,name,type,amount,currency,as_of,rate_pct,source,comment`. Amounts are
+copied unchanged; each row's `source` says where the figure came from. In the
+app, every item's notes hold the row's comment, as-of date and source.
+
+| Row                                    | Amount (A$)  | As of      | In Wealthfolio                                                   |
+| -------------------------------------- | ------------ | ---------- | ---------------------------------------------------------------- |
+| GSB home loan xxxx4888                 | 828,263.42   | 2026-11-11 | Liability, type Mortgage, 6.39%, linked to the home              |
+| Tesla novated lease (Liberty / Driva)  | 100,503.23   | 2026-11-11 | Liability, type Other (no lease type), linked to the Tesla asset |
+| NAB credit card 9671                   | 0.00         | 2026-11-11 | Credit Card account (group "Credit cards"), no activity          |
+| Home, 2 Brookton Court Helensvale      | 1,058,618.00 | 2026-06-05 | Property (residence)                                             |
+| Tesla Model Y (novated lease) - offset | 100,503.23   | 2026-11-11 | Vehicle (car) — derived, see below                               |
+| BMW X5 xDrive30d 693IV9                | 40,000.00    | 2026-11-11 | Vehicle (car)                                                    |
+| Subaru Liberty 3.6R QMY90              | 20,000.00    | 2026-02-16 | Vehicle (car)                                                    |
+| Collectr trading-card collection       | 39,561.00    | 2026-11-11 | Collectible                                                      |
+| MLC MasterKey Business Super           | 67,032.48    | 2026-11-11 | Other asset (no super/retirement type)                           |
+| GSB Everyday (offset)                  | 15,433.16    | 2026-11-11 | Cash account, group "Bank cash", one opening-balance deposit     |
+| Other bank cash (… six accounts)       | 3,961.00     | 2026-11-11 | Cash account, group "Bank cash", one opening-balance deposit     |
+| Physical cash                          | 10,000.00    | 2026-11-11 | Cash account, group "Bank cash", one opening-balance deposit     |
+
+CSV totals: assets **1,355,108.87**, liabilities **928,766.65**, net
+**426,342.22**.
+
+## Read before relying on the numbers
+
+- **Tesla: the vehicle value is derived, not a market value.** The plan treats
+  the novated-lease car as near-zero equity, so the Tesla asset is set equal to
+  the lease balance (A$100,503.23) and the two cancel. The lease figure itself
+  is contractual: 58 remaining rents × A$1,344.02 + A$22,550.07 residual.
+  Delete both Tesla items if you would rather ignore the lease.
+- **BMW X5** is entered at the AAMI market value A$40,000. Mike's own Feb 2026
+  valuation was A$35,000, and the plan's sale scenario uses A$27,000 (a
+  hypothetical sale, not entered).
+- **Home** is the 5 Jun 2026 settlement (purchase) price, not a valuation. It is
+  entered as a valuation on that date only: the app requires a purchase date
+  before the valuation date, so no separate purchase price is stored.
+- **Home loan** is a manual liability: original A$852,000, drawn 2026-06-05,
+  6.39%, balance A$828,263.42 on 2026-11-11. Automatic schedule calculation is
+  off, so the balance stays at the plan's figure until a new balance is
+  recorded (repayments since 11 Nov are not reflected). Wealthfolio has **no
+  offset-account field**; the GSB Everyday offset is stated in the loan's
+  notes. ("Paid from" is a payment account, not an offset, and was not set.)
+- **NAB credit card** has a A$6,000 limit. Accounts have no notes field, so
+  the limit is recorded here only.
+- **Bank cash is one combined line** for CBA 3288, CBA 4574, CBA DI, NAB
+  Savings, NAB Visa and NAB ABN (A$3,961): the plan has no per-account
+  balances. The opening-balance deposits are dated 2026-11-11 and say "not
+  bank data". The cash accounts are **not** enrolled in Spending, so the
+  December plan spending (Household cashflow account) is not counted twice.
+- **Stale dates:** the Subaru (Feb 2026 estimate) and the home (Jun 2026)
+  show under "Needs attention" as not updated in 90 days.
+- **Missing:** per-account bank balances; any GSB/CBA/NAB transactions; the
+  older Australian Retirement Trust super account (may still exist); a current
+  home valuation; the X5 sale proceeds (only if sold); loan repayments after
+  11 Nov 2026.
+
+## Re-import via script
+
+With the web server running on 127.0.0.1:8088:
+
+```sh
+node scripts/import-net-worth-plan.mjs --dry-run   # show what would change, write nothing
+node scripts/import-net-worth-plan.mjs             # create what is missing
+```
+
+Items and accounts are matched by name and created only if missing; the
+opening deposits go through the import duplicate check. Existing items are
+never revalued: if a value in the app differs from the CSV, the script prints
+a note and leaves it (a later valuation entered in the app wins). Only notes
+and liability links are brought back in line. A second run changes nothing.
+To load a new snapshot, record new valuations/balances in the app (Update
+value / Confirm balance) rather than re-running with a new CSV.
