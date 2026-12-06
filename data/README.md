@@ -331,3 +331,28 @@ The liability is matched by name and created only if missing; each balance is
 matched by date, and one that differs in the app is reported, not overwritten.
 The Subaru's notes are appended below the money-plan note (that importer keeps
 the appended text). A second run changes nothing.
+
+# Classification and details (6 Dec 2026)
+
+`scripts/classify-holdings.mjs` tags every holding through the REST API
+(asset class, GICS sector, region, instrument type) and writes asset notes.
+`scripts/fill-details.mjs` adds descriptive notes and metadata for the home,
+cars, super and collection, the NAB card's last four digits, and two goals
+taken from the 11 Nov 2026 money plan. Both are idempotent and support
+`--dry-run`. Neither changes quantities, prices or cost bases.
+
+- Gold: Commodities > Precious Metals > Gold, sector Gold (Materials), Physical
+  Gold / Silver. Silver and ETPMAG: Precious Metals > Silver, sector Silver
+  (Materials). ETPMAG is an ETC (Commodity ETP), region Australia (ASX listing).
+- BTC: Digital Assets > Cryptocurrencies > Payments / Store of Value.
+- Two custom categories, so no value is "Unknown": Regions > "Global (not
+  country-specific)" (gold, silver, BTC) and Sectors > "Crypto (no GICS
+  sector)" (BTC). Delete them in Settings > Taxonomies to undo.
+- SpaceX: Aerospace & Defense (US). Tesla: Automobile Manufacturers (US).
+  NVIDIA: Semiconductors (US). NEXTDC: Internet Services & Infrastructure (AU).
+- Risk category is NOT set (a judgement call for Mike).
+- Gotcha: `PUT /assets/profile/{id}` clears the asset name if `name` is omitted,
+  so the scripts always resend it.
+- The Income tab (Insights > Income) only sums DIVIDEND and INTEREST
+  activities. Salary and reimbursements are in the Spending tab (income
+  categories), entered as a typical-month snapshot dated 1 Dec 2026.
