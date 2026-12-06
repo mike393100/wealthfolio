@@ -1,0 +1,14 @@
+﻿date,type,symbol,instrumentType,quantity,unit_price,currency,fee,amount,comment,fxRate,subtype
+2026-08-11,DEPOSIT,,,,,AUD,0,5000.00,"IG statement 11 Aug 2026 (printed 12 Aug): Bank Deposit A$5,000.00, ref 011808153",,
+2026-08-11,BUY,SPCX,,25,136.08,USD,0,,"IG statement 11 Aug 2026: SpaceX (24 Hours) 25 @ US$136.08, A$4,855.49, no dealing charges. IG did not print the conversion rate; fxRate implied = 4855.49 / 3402.00",1.427246,
+2026-08-14,DEPOSIT,,,,,AUD,0,5000.00,"IG statement 14 Aug 2026 (printed 17 Aug): Bank Deposit A$5,000.00, ref 111824238",,
+2026-08-14,BUY,SPCX,,25,142.29,USD,0,,"IG statement 14 Aug 2026: SpaceX (24 Hours) 25 @ US$142.29, A$5,064.35, no dealing charges, conversion rate 1.4237 as printed (1.423670 implied by the A$ figure, used so cash reconciles)",1.423670,
+2026-08-28,DEPOSIT,,,,,AUD,0,10000.00,"IG statement 28 Aug 2026 (printed 31 Aug): Transfer Received A$10,000.00, ref 021126232",,
+2026-08-28,BUY,SPCX,,50,140.43,USD,0,,"IG statement 28 Aug 2026: SpaceX (24 Hours) 50 @ US$140.43, A$9,824.30, no dealing charges, conversion rate 1.3992 as printed (1.399174 implied by the A$ figure, used so cash reconciles)",1.399174,
+2026-09-24,DEPOSIT,,,,,AUD,0,7000.00,"IG statement 24 Sep 2026 (printed 25 Sep): Bank Deposit A$7,000.00, ref 911368226",,
+2026-09-24,BUY,TSLA,,13,379.69,USD,0,,"IG statement 24 Sep 2026: Tesla Inc 13 @ US$379.69, A$7,066.82, no dealing charges, conversion rate 1.4317 as printed (1.431698 implied by the A$ figure)",1.431698,
+2026-10-28,BUY,NXT.AX,,15,6.10,AUD,0,,"IG statement 28 Oct 2026 (printed 29 Oct): NEXTDC Limited 15 @ A$6.10 = A$91.50, no dealing charges, market order",,
+2026-11-24,DEPOSIT,,,,,AUD,0,7500.00,"IG statement 24 Nov 2026 (printed 25 Nov): Transfer Received A$7,500.00, ref 051126276",,
+2026-11-27,BUY,NVDA,,21,152.728095,USD,0,,"IG statement 27 Nov 2026 (printed 30 Nov): NVIDIA 21 @ US$152.73 limit, A$4,842.55, no dealing charges, conversion rate 1.5099. Unit price = IG cost US$3,207.29 / 21",1.5098572315,
+2026-12-03,BUY,ETPMAG.AX,,43,63.44,AUD,0,,"Global X Physical Silver (ASX): 43 @ A$63.44 = A$2,727.92 as told by Mike. NO IG contract note found in Gmail yet, so the date (2-5 Dec) is approximate and fees are assumed 0; cash 2,754.99 - 2,727.92 = 27.07 matches Mike's IG balance",,
+

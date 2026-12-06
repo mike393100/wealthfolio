@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 // Import data/subaru-taurus-loan.csv (Taurus Motor Finance loan 10550126 on
 // the 2016 Subaru Liberty, figures quoted from Mike's yalemm90 Gmail) into a
 // running Wealthfolio web server through the REST endpoints the UI uses:
@@ -12,7 +12,7 @@
 //                        Subaru vehicle from import-net-worth-plan.mjs. Its
 //                        name and A$20,000 value are left alone; no purchase
 //                        price is entered.
-// No original amount, start date, rate or schedule is entered: none is known.
+// NOTE (6 Dec 2026): the original amount, rate, term, purchase date and price were later found in Gmail and are applied by scripts/apply-subaru-contract.mjs (run it after this script). The 'unknown' wording in this header and in the notes this script writes is superseded by that script, which rewrites those notes.
 // Create-if-missing by name; an existing balance that differs from the CSV is
 // reported, not overwritten. A second run changes nothing.
 //
@@ -228,3 +228,4 @@ console.log(
     ? "Nothing to change: everything in the CSV is already in the app."
     : `${DRY_RUN ? "[dry-run] " : ""}${changes} change(s).`,
 );
+

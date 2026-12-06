@@ -356,3 +356,13 @@ taken from the 11 Nov 2026 money plan. Both are idempotent and support
 - The Income tab (Insights > Income) only sums DIVIDEND and INTEREST
   activities. Salary and reimbursements are in the Spending tab (income
   categories), entered as a typical-month snapshot dated 1 Dec 2026.
+
+
+## Real IG, Subaru and payslip facts (6 Dec 2026, round 2)
+
+Read from Mike's yalemm90 Gmail (read-only). Scripts are idempotent; back up the app database first.
+
+- `data/ig-share-trading-2026-12-06.csv` + `scripts/replace-ig-placeholders.mjs`: the real IG Share Trading ledger from the IG statement PDFs: deposits A$5,000 (11 Aug), A$5,000 (14 Aug), A$10,000 (28 Aug), A$7,000 (24 Sep), A$7,500 (24 Nov); SpaceX 25 + 25 + 50 (11/14/28 Aug), Tesla 13 (24 Sep), NEXTDC 15 (28 Oct), NVIDIA 21 (27 Nov). Foreign trades use the A$ amount on the statement, so cash ends at A$27.07. ETPMAG 43 @ A$63.44 is Mike's figure with an approximate date (no contract note in Gmail). The old placeholder balancing deposit (A$36,250.50) and guessed buy dates are deleted by the script.
+- `scripts/apply-subaru-contract.mjs`: Subaru bought 11 Sep 2020 from Zupps Mt Gravatt Mitsubishi for A$25,000 (price from Mike; no email states it); Taurus loan 10550126 amount A$14,496.00, 5.61%, 60 monthly repayments of A$282.63 (Taurus credit contract, msg 1747bd0642a97824). The loan stays manual so the Taurus payout-letter balances are kept (opening balance 14,496.00 on 11 Sep 2020, then 9,110.95, 2,138.09, 0.00).
+- `scripts/add-evidence-notes.mjs`: records the Gmail evidence in asset notes (IG lots, MLC payslip details, BTC/Bitget findings, no metals receipts).
+- Payslips (Xero, NDRA Electrical, weekly): net A$2,474.54 a week to 9 Sep 2026, A$2,244.35 from 16 Sep (novated lease starts), A$2,244.31 on 2 Dec. NOT entered as income: expenses only exist as a December 2026 plan month, so earlier months would show fake surpluses, and the Income tab only counts dividends and interest.
