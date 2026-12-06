@@ -110,3 +110,85 @@ node scripts/import-physical-and-crypto.mjs             # create accounts if mis
 Same endpoints as the IG script; rows already imported are skipped. In the UI
 import wizard, map the `account` column and match its values to the two
 accounts.
+
+---
+
+# Income and spending — money plan snapshot (December 2026)
+
+`spending-income-plan-2026-12.csv` is Mike's **typical month** from his money
+plan (11 Nov 2026, "Where your money goes", July–11 Nov 2026 average). It is a
+**snapshot, not bank data**: there are no bank transactions here, only one row
+per income or spending category with the plan's monthly amount. Columns:
+`date,type,category,amount,currency,account,comment`. Amounts are copied from
+the plan unchanged; the `comment` on each row says what makes up the figure and
+which account pays it, where the plan says.
+
+All rows go to one CASH account, **Household cashflow (plan snapshot)** (AUD,
+tracking mode Transactions, group "Cashflow"), which is enrolled in Spending.
+Mike's real banks (GSB Everyday / home-loan offset, NAB, CBA) are **not**
+created: the plan has category totals only and the paying account is unknown
+for most items.
+
+| CSV category                    | Type       | Amount (A$) | Wealthfolio category (taxonomy)                   | Budget target (A$/month) |
+| ------------------------------- | ---------- | ----------- | ------------------------------------------------- | ------------------------ |
+| Salary (NDRA take-home)         | DEPOSIT    | 9,725.34    | Salary (NDRA take-home) — custom (Income)         | 9,725.34 (income)        |
+| Reimbursements (people credits) | DEPOSIT    | 795.00      | Reimbursements (people credits) — custom (Income) | 795.00 (income)          |
+| Plan balancing (excluded)       | DEPOSIT    | 431.55      | Plan balancing (excluded) — custom (Income)       | none                     |
+| Home loan                       | WITHDRAWAL | 5,185.11    | Home loan — custom (Spending)                     | 5,185.11                 |
+| One-offs                        | WITHDRAWAL | 1,161.52    | One-offs — custom (Spending)                      | 1,161.52                 |
+| Shopping                        | WITHDRAWAL | 1,103.78    | Shopping — seeded (Spending)                      | 1,103.78                 |
+| Utilities                       | WITHDRAWAL | 1,000.87    | Bills & Utilities — seeded (Spending)             | 1,000.87                 |
+| Other                           | WITHDRAWAL | 581.13      | Other — custom (Spending)                         | 581.13                   |
+| Subscriptions                   | WITHDRAWAL | 565.69      | Subscriptions — custom (Spending)                 | 565.69                   |
+| Health                          | WITHDRAWAL | 465.41      | Health & Wellness — seeded (Spending)             | 465.41                   |
+| Car and transport               | WITHDRAWAL | 311.95      | Car and transport — custom (Spending)             | 311.95                   |
+| Groceries                       | WITHDRAWAL | 271.49      | Groceries — seeded (Spending)                     | 271.49                   |
+| Insurance                       | WITHDRAWAL | 163.67      | Insurance — custom (Spending)                     | 163.67                   |
+| Eating out                      | WITHDRAWAL | 84.68       | Food & Dining — seeded (Spending)                 | 84.68                    |
+| SPER                            | WITHDRAWAL | 56.59       | SPER — custom (Spending)                          | 56.59                    |
+
+Monthly totals: income **10,520.34**, spending **10,951.89**, surplus
+**−431.55** (the plan's typical month runs A$431.55 behind).
+
+Why some categories are custom: Spending budgets only take **top-level**
+categories. The seeded "Utilities", "Subscriptions" and the insurance
+categories are sub-categories (under Housing, Bills, Health/Transport), so
+budgeting them would merge several plan lines into one parent. Custom
+top-level categories keep every plan line separate and traceable. Custom
+categories carry the description "From Mike's 11 Nov 2026 money plan…".
+
+## Read before relying on the numbers
+
+- **Dates are placeholders.** Each typical-month amount is dated 2026-12-01
+  (home loan 2026-12-05, its instalment date) so December 2026 shows one plan
+  month. They are not real transaction dates.
+- **Budget targets = the plan's typical month, not recommended targets.** They
+  are set as _default_ monthly targets (Budget → Defaults), so they apply to
+  every month without an override. Change them when Mike sets real targets.
+- **Plan balancing (excluded)** is not real money. The DEPOSIT of 431.55 on
+  2026-11-30 exists only so the account's cash ends at exactly A$0.00 after the
+  December entries, so net worth is not distorted. Its category is in
+  Spending's excluded categories, **but Wealthfolio applies exclusions to
+  spending categories only**: November 2026 therefore shows A$431.55 of income.
+  December is unaffected (income 10,520.34, spending 10,951.89).
+- **Pay cut from January 2027** (size unknown) is noted in the salary row's
+  comment only. It is not modelled: January onwards still uses the default
+  targets above.
+- Missing: the real bank accounts, real transactions and dates, how much each
+  bank pays, the Umart A$2,500 refund (pending) and the January pay cut.
+
+## Re-import via script
+
+With the web server running on 127.0.0.1:8088:
+
+```sh
+node scripts/import-spending-plan.mjs --dry-run   # show what would change, write nothing
+node scripts/import-spending-plan.mjs             # create/enrol account, categories, import, assign, budget
+```
+
+Each step is create-if-missing or update-if-different: the account and custom
+categories are found by name/key, the server's duplicate check skips rows
+already imported, category assignments and budget targets are only written
+when they differ. A second run changes nothing. To load a new snapshot, delete
+the account's activities first (amounts/dates differ, so they would be added
+alongside the old ones) and point `--csv` at the new file.
