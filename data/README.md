@@ -55,3 +55,58 @@ The script uses the same REST endpoints as the import wizard
 (`/api/v1/activities/import/check`, then `/api/v1/activities/import`). Rows the
 server reports as duplicates of existing activities are skipped, so running it
 twice does not double the holdings.
+
+---
+
+# Physical metals and Bitcoin (snapshot 2026-12-06)
+
+`physical-and-crypto-2026-12-06.csv` adds holdings Mike already owns outside
+IG. It uses the same activity-import columns plus an `account` column (rows go
+to the account named there) and an `isExternal` column.
+
+| Account         | Symbol  | Type   | Qty     | Unit               | Placeholder price | Priced by (Yahoo) |
+| --------------- | ------- | ------ | ------- | ------------------ | ----------------- | ----------------- |
+| Physical Metals | XAU     | METAL  | 3       | troy oz            | 3783.30 USD       | `GC=F`            |
+| Physical Metals | XAG     | METAL  | 38.5809 | troy oz (= 1.2 kg) | 45.683 USD        | `SI=F`            |
+| Crypto          | BTC-AUD | CRYPTO | 0.22    | BTC                | 66424.47 AUD      | `BTC-AUD`         |
+
+Both accounts are AUD Securities accounts with tracking mode Transactions
+(groups "Physical" and "Crypto").
+
+- **Gold and silver** use Wealthfolio's `METAL` instrument type (symbols `XAU`,
+  `XAG`, quoted in USD). The Yahoo provider prices them with the COMEX
+  front-month futures `GC=F` / `SI=F`, which are USD per troy ounce — close to,
+  but not exactly, spot. The app converts USD to AUD with its own FX rate.
+  Silver: 1.2 kg ÷ 31.1034768 g/oz = **38.5809 troy oz**; the quantity must be in
+  ounces because the price is per ounce.
+- **Bitcoin** uses `BTC-AUD`, so the quote is already in AUD.
+- The native "alternative asset" precious-metal type was not used: it is a
+  manual lump-sum valuation with no quantity and no live price.
+
+## Caveats — cost basis and dates are placeholders
+
+- Every row is a `TRANSFER_IN` of an asset (external, fee 0): it adds the
+  holding without a purchase and without touching cash, so both accounts hold
+  A$0 cash.
+- **Cost basis unknown**: each unit price is the market price the app had on
+  2026-12-06 (gold and silver: Yahoo's Fri 2026-12-04 close; BTC: Yahoo's price
+  at import time). This is not Mike's real cost, so gain/loss on these three
+  holdings means nothing until the real cost is entered.
+- **Date unknown**: 2026-12-06 is the date the holdings were recorded, not
+  the date they were bought. Performance history before it is empty.
+- **Fees** are unknown/not applicable (already-held metal and BTC) and recorded
+  as 0.
+
+To fix: edit each transfer in the app (Activities), or correct the CSV, delete
+the account's activities and re-import.
+
+## Import
+
+```sh
+node scripts/import-physical-and-crypto.mjs --dry-run   # validate only
+node scripts/import-physical-and-crypto.mjs             # create accounts if missing, import
+```
+
+Same endpoints as the IG script; rows already imported are skipped. In the UI
+import wizard, map the `account` column and match its values to the two
+accounts.
